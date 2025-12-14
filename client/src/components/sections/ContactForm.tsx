@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Send, CheckCircle2 } from "lucide-react";
+import { X, Send, CheckCircle2, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { useMutation } from "@tanstack/react-query";
 
 interface ContactFormProps {
   isOpen: boolean;
@@ -19,31 +18,18 @@ export default function ContactForm({ isOpen, onClose }: ContactFormProps) {
   });
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const mutation = useMutation({
-    mutationFn: async (data: typeof formData) => {
-      const response = await fetch("/api/inquiries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (!response.ok) {
-        throw new Error("Failed to submit inquiry");
-      }
-      return response.json();
-    },
-    onSuccess: () => {
-      setIsSuccess(true);
-      setTimeout(() => {
-        onClose();
-        setIsSuccess(false);
-        setFormData({ name: "", email: "", message: "" });
-      }, 2000);
-    },
-  });
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    mutation.mutate(formData);
+    
+    const mailtoLink = `mailto:hello@lumina.com?subject=Inquiry from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
+    window.open(mailtoLink, '_blank');
+    
+    setIsSuccess(true);
+    setTimeout(() => {
+      onClose();
+      setIsSuccess(false);
+      setFormData({ name: "", email: "", message: "" });
+    }, 2000);
   };
 
   return (
@@ -80,10 +66,10 @@ export default function ContactForm({ isOpen, onClose }: ContactFormProps) {
               >
                 <CheckCircle2 className="w-16 h-16 text-primary mb-6" />
                 <h3 className="text-2xl font-display font-bold text-white mb-2">
-                  Message Sent!
+                  Email Client Opened!
                 </h3>
                 <p className="text-white/60">
-                  We'll get back to you soon.
+                  Complete your message in your email app.
                 </p>
               </motion.div>
             ) : (
@@ -149,24 +135,11 @@ export default function ContactForm({ isOpen, onClose }: ContactFormProps) {
                   <Button
                     data-testid="button-submit-inquiry"
                     type="submit"
-                    disabled={mutation.isPending}
                     className="w-full bg-primary text-black hover:bg-primary/90 rounded-full h-12 text-base font-semibold"
                   >
-                    {mutation.isPending ? (
-                      "Sending..."
-                    ) : (
-                      <>
-                        Send Message
-                        <Send className="ml-2 w-4 h-4" />
-                      </>
-                    )}
+                    <Mail className="mr-2 w-4 h-4" />
+                    Send via Email
                   </Button>
-
-                  {mutation.isError && (
-                    <p className="text-destructive text-sm text-center">
-                      Failed to send message. Please try again.
-                    </p>
-                  )}
                 </form>
               </>
             )}
