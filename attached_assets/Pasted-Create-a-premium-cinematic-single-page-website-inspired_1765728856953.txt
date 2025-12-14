@@ -1,0 +1,55 @@
+Create a premium, cinematic single-page website inspired by igloo.inc's immersive storytelling approach. The site should feel like scrolling through a high-budget film, with each section serving as a distinct scene that seamlessly transitions into the next.
+Visual Direction:
+Implement a dark, sophisticated color palette with deep blacks (#0a0a0a) as the primary background, accented by pure whites for typography and subtle gradients of electric blue (#00d4ff), vibrant purple (#a855f7), and warm amber (#f59e0b) for interactive elements and highlights. Use high-contrast design principles to create visual drama and guide the user's eye through the narrative.
+Hero Section:
+Design a full-viewport hero with a mesmerizing animated gradient background that slowly morphs between deep purples, blues, and blacks. Overlay this with a large, bold headline using a modern sans-serif typeface (80-120px) that fades in with a subtle upward motion. Include floating, semi-transparent geometric shapes (circles, rounded rectangles) that drift across the screen at varying speeds to create depth. Add a glass-morphism effect card in the center-right that contains a brief tagline and CTA button with a magnetic hover effect that follows the cursor.
+Scroll-Triggered Animations:
+Implement sophisticated scroll-based animations throughout:
+
+Parallax effects where background elements move at different speeds than foreground content
+Text that reveals line-by-line with a smooth fade and slide-up effect as users scroll
+Images that scale from 80% to 100% and fade from 0 to full opacity when entering viewport
+Horizontal sliding panels that glide in from left and right alternately
+Number counters that animate from 0 to their final value when visible
+SVG path animations that draw themselves as the user scrolls
+
+Section Layouts:
+Create 5-7 distinct sections, each with unique layouts:
+
+Feature Showcase Section: Split-screen design with a large animated mockup on the left (device frame with rotating screenshots) and feature list on the right with staggered animation timing
+Immersive Video Section: Full-width video background (or looping animated gradient) with centered overlay text that scales up dramatically as it enters view, then scales down and blurs as you scroll past
+Bento Grid Section: Modern card-based layout with 6-8 cards in an asymmetric grid, each card featuring a subtle hover effect with 3D tilt, elevated shadow, and color shift
+Testimonials Carousel: Horizontal scrolling testimonial cards with smooth momentum scrolling, each card featuring a subtle backdrop blur effect and animated quotation marks
+Stats/Metrics Section: Full-width section with 3-4 large animated numbers that count up, accompanied by floating particle effects in the background
+Call-to-Action Section: Dramatic full-height section with a powerful gradient background, large centered headline, and a prominent button with an animated gradient border and glow effect
+
+Interactive Elements:
+
+Magnetic buttons that subtly move toward the cursor on hover
+Smooth cursor trail effect with a glowing orb that follows mouse movement
+Custom scrollbar with gradient fill that indicates scroll progress
+Micro-interactions on all clickable elements (scale, color shift, shadow expansion)
+Smooth scroll behavior with easing functions for anchor link navigation
+
+Typography:
+Use a modern geometric sans-serif for headings (like Inter, Satoshi, or SF Pro Display) and a clean sans-serif for body text. Implement fluid typography that scales based on viewport size. Use generous whitespace and implement text gradient effects on key headlines.
+Technical Requirements:
+
+Fully responsive design that adapts seamlessly from mobile (320px) to 4K displays
+Smooth 60fps animations using CSS transforms and opacity (GPU-accelerated properties)
+Intersection Observer API for scroll-triggered animations
+Lazy loading for images and heavy content
+Subtle ambient background animations that run continuously without impacting performance
+Glass-morphism effects (backdrop-filter: blur) on floating UI elements
+
+Additional Effects:
+
+Ambient gradient orbs that slowly float and pulse in the background
+Noise texture overlay for added depth (subtle grain effect at 2-3% opacity)
+Radial gradient spotlight effect that follows cursor position on certain sections
+Smooth section transitions with scale and fade effects
+Floating navigation dots on the right side showing scroll progress through sections
+
+Content Structure:
+Include placeholder sections for: Hero/Introduction, Product Features, How It Works, Social Proof/Testimonials, Statistics/Impact, Pricing/Plans (optional), and Final CTA. Each section should be self-contained yet flow naturally into the next through clever use of spacing, transitions, and visual continuity.
+The overall goal is to create a website that feels alive, responds to user interaction with purposeful animations, and tells a compelling visual story that keeps users engaged from first scroll to final click.
